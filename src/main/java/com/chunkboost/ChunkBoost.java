@@ -3,6 +3,7 @@ package com.chunkboost;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 @Mod(ChunkBoost.MODID)
@@ -19,7 +20,7 @@ public class ChunkBoost {
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     public ChunkBoost(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfigSpec.ConfigType.COMMON, SPEC);
+        container.registerConfig(ModConfig.Type.COMMON, SPEC);
     }
 
     public static float desiredClientBatchSize() {
