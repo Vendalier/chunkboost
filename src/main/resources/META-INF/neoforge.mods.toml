@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[21,)"
+license = "MIT"
+
+[[mods]]
+modId = "chunkboost"
+version = "1.0.0"
+displayName = "ChunkBoost"
+authors = "Vendalier"
+description = '''
+Speeds up chunk loading and saving:
+1. Disables synchronous chunk writes in singleplayer (async saving, no main-thread stalls).
+2. Removes the client FPS-based throttle on the chunk stream (chunk batches are no longer shrunk during frame drops).
+'''
+
+[[mixins]]
+config = "chunkboost.mixins.json"
+
+[[dependencies.chunkboost]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.chunkboost]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21,1.22)"
+ordering = "NONE"
+side = "BOTH"
